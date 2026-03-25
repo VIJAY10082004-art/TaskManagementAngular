@@ -1,0 +1,88 @@
+<div class="container mt-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="m-0">My Tasks</h3>
+
+    <button class="btn btn-danger" (click)="logout()">
+      Logout
+    </button>
+  </div>
+
+  <!--  Add Task Form -->
+  <div class="card p-3 mb-4 shadow-sm">
+
+    <h5 class="mb-3">Add New Task</h5>
+
+    <form [formGroup]="taskForm" (ngSubmit)="addTask()">
+
+      <div class="mb-2">
+        <input 
+          class="form-control"
+          placeholder="Enter Title"
+          formControlName="title">
+      </div>
+
+      <div class="mb-3">
+        <input 
+          class="form-control"
+          placeholder="Enter Description"
+          formControlName="description">
+      </div>
+
+      <button class="btn btn-primary w-100" type="submit">
+        Add Task
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- Task List -->
+  <ul class="list-group">
+
+    @for (task of tasks(); track task.id) {
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+
+        <!-- Left Content -->
+        <div>
+          <strong>{{ task.title }}</strong><br>
+          <small>{{ task.description }}</small><br>
+
+          <small>
+            Status:
+            <span [class.text-success]="task.isCompleted"
+                  [class.text-warning]="!task.isCompleted">
+              {{ task.isCompleted ? 'Completed' : 'Pending' }}
+            </span>
+          </small>
+        </div>
+
+        <!-- Right Buttons -->
+        <div class="d-flex align-items-center">
+
+          <!-- Toggle -->
+          <button 
+            class="btn btn-sm me-2"
+            [class.btn-success]="!task.isCompleted"
+            [class.btn-warning]="task.isCompleted"
+            (click)="toggleStatus(task)">
+
+            {{ task.isCompleted ? 'Pending' : 'Done' }}
+          </button>
+
+          <!-- Delete -->
+          <button 
+            class="btn btn-sm btn-danger"
+            (click)="deleteTask(task.id)">
+            Delete
+          </button>
+
+        </div>
+
+      </li>
+    }
+
+  </ul>
+
+</div>
